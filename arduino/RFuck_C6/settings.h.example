@@ -1,0 +1,8 @@
+#pragma once
+// Replace these values locally. Keep this file private.
+const char WIFI_NAME[] = "";
+const char WIFI_PASSWORD[] = "";
+const char HUB_IP[] = "";
+const char NODE_ID[] = "";
+const char NODE_KEY[] = "";
+#define PAPER_ROTATION 0

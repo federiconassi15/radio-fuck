@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pem
+*.bin
+*.elf
+*.map
+*.zip
+build/
+node.json
+hub.json
+.env
+settings.h
+

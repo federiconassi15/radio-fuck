@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RFuck / Local RF monitor</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<section id="gate" hidden>
+<form id="login">
+<div class="brand"><i class="logo"></i>RFuck</div>
+<h1>Sign in</h1><p id="lead">Local network monitor</p>
+<label>Username<input name="username" autocomplete="username" required></label>
+<label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+<div id="first" hidden><label>Setup code from your hub terminal<input name="code" autocomplete="off"></label>
+<label>New password · 12 characters minimum<input name="new" type="password" autocomplete="new-password" minlength="12" maxlength="256"></label></div>
+<p role="alert" id="bad"></p><button class="primary">Sign in</button>
+</form>
+</section>
+<div id="app" hidden>
+<header><div class="shell top"><div class="brand"><i class="logo"></i>RFuck</div><nav><button data-page="floor" class="selected">Floor plan</button><button data-page="devices">Inventory</button><button data-page="cal">Calibration</button></nav>
+<div class="right"><span id="host"></span><button id="logout">Sign out</button></div></div></header>
+<main class="shell">
+<div class="headline"><div><div class="eyebrow" id="mode"></div><h1 id="pageTitle">Ground floor</h1></div>
+<div class="controls"><button id="sample">View example</button><button id="add" class="primary">＋ Add node</button></div></div>
+<div id="warning" role="alert" hidden></div>
+<div id="demoBanner" hidden>Example floor and generated link readings. Live data is separate.</div>
+<div id="floor">
+<div class="columns">
+<section class="panel mapPanel">
+<div class="bar"><span id="extent"></span><div class="controls"><button id="rings" aria-pressed="true">Signal rings</button><button id="edit">Edit floor</button></div></div>
+<div id="drawing"><svg id="map" role="img" aria-label="Floor plan and paired node positions"></svg></div>
+<div class="legend"><span><i class="dot"></i>Online</span><span><i class="dot away"></i>Offline</span><span><i class="dot circle"></i>Signal variation</span><span id="clock"></span></div>
+</section>
+<section class="panel stations"><div class="bar"><h2>Nodes</h2><span id="count"></span></div>
+<div id="roster"></div><div class="zone"><div class="eyebrow">Zone estimate</div><h2 id="activity"></h2><p id="qualifier"></p><button id="goCal">Calibrate zones →</button></div></section>
+</div>
+<section class="panel plot">
+<div class="bar"><div><h2 id="titleGraph">Wi-Fi signal</h2><span id="stats"></span></div><div class="controls"><button id="details">Node settings</button><button id="csv">Export CSV</button></div></div>
+<svg id="graph" role="img" aria-label="Selected node's last minute of signal strength in dBm"></svg>
+<div class="replay"><button id="live">Go live</button><input id="scrub" aria-label="Replay up to ten minutes" type="range" min="-600" max="0" value="0"><output id="ago">Live</output></div>
+</section>
+</div>
+<section id="devices" class="panel pad" hidden><h2>Known devices</h2><p>Paste device names from your router, one per line. These records have no measured location or connection status.</p><form id="inventory"><label>Router inventory<textarea rows="9" name="items" maxlength="4100"></textarea></label><button class="primary">Save inventory</button></form></section>
+<section id="cal" class="panel pad" hidden><h2>Learn the room signals</h2><p>Place nodes first. Use two or more stationary Wi-Fi links and two distinct rooms for zone estimates. Keep the area quiet for the baseline, then walk in one room at a time during its recording. Use your own space with everyone's agreement.</p>
+<div id="recordings"></div><p id="capture" role="status"></p><p>Allow three seconds to settle and twenty seconds per recording. A new baseline replaces all room samples. Interference, a moving laptop or a roaming access point can change the result.</p></section>
+<footer><span>RFuck 0.2.0</span><span>Local processing · 10 min replay</span></footer>
+</main></div>
+<dialog id="modal"><div class="bar"><h2 id="modalTitle"></h2><button id="close" aria-label="Close dialog">✕</button></div><div id="body"></div><p role="alert" id="error"></p></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
