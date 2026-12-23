@@ -8,4 +8,4 @@ mkdir "$tmp/src"
 curl -fLsS --retry 3 --proto '=https' --proto-redir '=https' \
   "https://codeload.github.com/$repo/tar.gz/refs/heads/main" -o "$tmp/source.tar.gz"
 tar -xzf "$tmp/source.tar.gz" --strip-components=1 -C "$tmp/src"
-bash "$tmp/src/setup.sh" "$@" </dev/tty
+bash "$tmp/src/setup.sh" "$@"
